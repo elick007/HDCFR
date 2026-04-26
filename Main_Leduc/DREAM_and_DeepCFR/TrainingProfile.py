@@ -11,10 +11,12 @@ from DREAM_and_DeepCFR.workers.la.AvrgWrapper import AvrgTrainingArgs
 from DREAM_and_DeepCFR.workers.la.sampling_algorithms.LearnedBaselineLearner import BaselineArgs
 from PokerRL.game import bet_sets
 from PokerRL.game.games import DiscretizedNLLeduc
+from PokerRL.game.mahjong_two_by_one import MahjongTwoByOneEnvBuilder
 from PokerRL.game.wrappers import FlatLimitPokerEnvBuilder
 from PokerRL.rl.base_cls.TrainingProfileBase import TrainingProfileBase
 from PokerRL.rl.neural.AvrgStrategyNet import AvrgNetArgs
 from PokerRL.rl.neural.DuelingQNet import DuelingQArgs
+from PokerRL.rl.neural.MainPokerModuleFLAT_Vector import MPMArgsFLATVector
 
 
 class TrainingProfile(TrainingProfileBase):
@@ -116,7 +118,18 @@ class TrainingProfile(TrainingProfileBase):
                  h2h_args=None,
 
                  ):
-        if nn_type == "feedforward":
+        is_mahjong = getattr(game_cls, "IS_MAHJONG_TWO_BY_ONE", False)
+
+        if nn_type == "feedforward" and is_mahjong:
+            env_bldr_cls = MahjongTwoByOneEnvBuilder
+
+            mpm_args_adv = MPMArgsFLATVector(deep=deep_adv, dim=dim_adv, normalize=normalize_last_layer_FLAT_adv)
+            mpm_args_baseline = MPMArgsFLATVector(deep=deep_baseline, dim=dim_baseline,
+                                                  normalize=normalize_last_layer_FLAT_baseline)
+            mpm_args_avrg = MPMArgsFLATVector(deep=deep_avrg, dim=dim_avrg,
+                                              normalize=normalize_last_layer_FLAT_avrg)
+
+        elif nn_type == "feedforward":
             env_bldr_cls = FlatLimitPokerEnvBuilder
 
             from PokerRL.rl.neural.MainPokerModuleFLAT import MPMArgsFLAT

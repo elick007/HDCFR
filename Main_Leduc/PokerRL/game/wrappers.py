@@ -12,6 +12,7 @@ from PokerRL.game._.wrappers.FlatHULimitPokerHistoryWrapper import \
     FlatHULimitPokerHistoryWrapper as _FlatHULimitPokerHistoryWrapper
 from PokerRL.game._.wrappers.RecurrentHistoryWrapper import RecurrentHistoryWrapper as _RecurrentHistoryWrapper
 from PokerRL.game._.wrappers.Vanilla import VanillaWrapper as _VanillaWrapper
+from PokerRL.game.mahjong_two_by_one import MahjongTwoByOneEnvBuilder
 
 
 class VanillaEnvBuilder(_EnvWrapperBuilderBase):
@@ -68,5 +69,6 @@ class FlatLimitPokerEnvBuilder(_EnvWrapperBuilderBase):
 ALL_BUILDERS = [
     HistoryEnvBuilder,
     FlatLimitPokerEnvBuilder,
-    VanillaEnvBuilder
+    VanillaEnvBuilder,
+    MahjongTwoByOneEnvBuilder,
 ]

@@ -64,7 +64,7 @@ class BaselineWrapper(NetWrapperBase):
         q1_t_of_a_selected = q1_t[self._batch_arranged, batch_a_t]
 
         # only consider allowed actions for tp1
-        q1_tp1 = torch.where(batch_legal_action_mask_tp1,
+        q1_tp1 = torch.where(batch_legal_action_mask_tp1.bool(),
                              q1_tp1,
                              self._minus_e20)
 

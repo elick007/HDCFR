@@ -71,12 +71,15 @@ class DriverBase(WorkerBase):
         self.chief_handle = self._ray.create_worker(chief_cls, t_prof)
 
         self.eval_masters = {}
-        if "br" in list(eval_methods.keys()):
+        supports_br_eval = getattr(self._t_prof.module_args["env"], "supports_br_eval", True)
+        if "br" in list(eval_methods.keys()) and supports_br_eval:
             print("Creating BR Evaluator...")
             self.eval_masters["br"] = (self._ray.create_worker(BRMaster,
                                                                t_prof,
                                                                self.chief_handle,
                                                                eval_agent_cls), eval_methods["br"])
+        elif "br" in list(eval_methods.keys()):
+            print("Skipping BR Evaluator: this game does not support PokerRL public-tree BR evaluation.")
 
         if "h2h" in list(eval_methods.keys()):
             print("Creating Head-to-Head Mode Evaluator...")

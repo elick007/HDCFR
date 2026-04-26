@@ -60,7 +60,7 @@ class CrazyBaselineQCircularBuffer:
         self._legal_action_mask_buffer[self._top] = legal_action_mask
         self._legal_action_mask_buffer_tp1[self._top] = legal_action_mask_tp1
 
-        self._r_buffer[self._top] = r
+        self._r_buffer[self._top] = float(r)
         self._a_buffer[self._top] = a
         self._done[self._top] = float(done)
 

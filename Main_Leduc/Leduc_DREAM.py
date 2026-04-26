@@ -5,7 +5,8 @@ from DREAM_and_DeepCFR.EvalAgentDeepCFR import EvalAgentDeepCFR
 from DREAM_and_DeepCFR.TrainingProfile import TrainingProfile
 from DREAM_and_DeepCFR.workers.driver.Driver import Driver
 from HYPERS import *
-from PokerRL.game.games import StandardLeduc, BigLeduc, LargeLeduc_10, LargeLeduc_15, LargeLeduc_20  # or any other game
+from PokerRL.game.games import StandardLeduc, BigLeduc, LargeLeduc_10, LargeLeduc_15, LargeLeduc_20, \
+    MahjongTwoByOne  # or any other game
 
 if __name__ == '__main__':
     t = datetime.datetime.now()
@@ -41,6 +42,7 @@ if __name__ == '__main__':
         # game_cls=BigLeduc,
         # game_cls=LargeLeduc_10,
         # game_cls=LargeLeduc_15,
+        # game_cls=MahjongTwoByOne,
         game_cls=LargeLeduc_20,
         periodic_restart=5, # danger
 

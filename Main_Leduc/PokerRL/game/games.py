@@ -9,6 +9,7 @@ from PokerRL.game._.rl_env.game_rules import HoldemRules, LeducRules, Flop3Holde
 from PokerRL.game._.rl_env.poker_types.DiscretizedPokerEnv import DiscretizedPokerEnv
 from PokerRL.game._.rl_env.poker_types.LimitPokerEnv import LimitPokerEnv
 from PokerRL.game._.rl_env.poker_types.NoLimitPokerEnv import NoLimitPokerEnv
+from PokerRL.game.mahjong_two_by_one import MahjongTwoByOne
 
 
 # """""""""""""""
@@ -391,4 +392,5 @@ ALL_ENVS = [
     DiscretizedNLHoldem,
     Flop3Holdem,
     Flop5Holdem,
+    MahjongTwoByOne,
 ]
