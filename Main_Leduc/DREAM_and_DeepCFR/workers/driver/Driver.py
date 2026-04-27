@@ -133,6 +133,13 @@ class Driver(DriverBase):
             # """"""""""""""""
 
     def _any_eval_needs_avrg_net(self):
+        if self._iteration == 0:
+            return False
+
+        avrg_training_freq = getattr(self._t_prof, "avrg_training_freq", None)
+        if avrg_training_freq is not None and self._iteration % avrg_training_freq == 0:
+            return True
+
         for e in list(self.eval_masters.values()):
             if self._iteration % e[1] == 0:
                 return True

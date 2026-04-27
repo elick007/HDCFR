@@ -51,6 +51,7 @@ class DriverBase(WorkerBase):
             from PokerRL.eval.lbr.DistLBRWorker import DistLBRWorker as LBRWorker
             from PokerRL.eval.br.DistBRMaster import DistBRMaster as BRMaster
             from PokerRL.eval.head_to_head.DistHead2HeadMaster import DistHead2HeadMaster as Head2HeadMaster
+            from PokerRL.eval.mahjong_h2h.DistMahjongH2HMaster import DistMahjongH2HMaster as MahjongH2HMaster
 
         else:
             from PokerRL.eval.lbr.LocalLBRMaster import LocalLBRMaster as LBRMaster
@@ -62,6 +63,7 @@ class DriverBase(WorkerBase):
             from PokerRL.eval.lbr.LocalLBRWorker import LocalLBRWorker as LBRWorker
             from PokerRL.eval.br.LocalBRMaster import LocalBRMaster as BRMaster
             from PokerRL.eval.head_to_head.LocalHead2HeadMaster import LocalHead2HeadMaster as Head2HeadMaster
+            from PokerRL.eval.mahjong_h2h.LocalMahjongH2HMaster import LocalMahjongH2HMaster as MahjongH2HMaster
 
         # safety measure to avoid overwriting logs when reloading
         if name_to_import is not None and iteration_to_import is not None and name_to_import == t_prof.name:
@@ -89,6 +91,14 @@ class DriverBase(WorkerBase):
                                                                 eval_agent_cls),
                                         eval_methods["h2h"]  # freq
                                         )
+
+        if "mahjong_h2h" in list(eval_methods.keys()):
+            print("Creating Mahjong Head-to-Head Evaluator...")
+            self.eval_masters["mahjong_h2h"] = (self._ray.create_worker(MahjongH2HMaster,
+                                                                        t_prof,
+                                                                        self.chief_handle,
+                                                                        eval_agent_cls),
+                                                eval_methods["mahjong_h2h"])
 
         if "lbr" in list(eval_methods.keys()):
             print("Creating LBR Evaluator...")

@@ -107,6 +107,7 @@ class TrainingProfile(TrainingProfileBase):
                  normalize_last_layer_FLAT_avrg=True,
 
                  max_buffer_size_avrg=2e6,
+                 avrg_training_freq=None,
 
                  # ------ SPECIFIC TO SINGLE
                  export_each_net=False,
@@ -227,6 +228,7 @@ class TrainingProfile(TrainingProfileBase):
         self.periodic_restart = periodic_restart
         self.turn_off_baseline = turn_off_baseline
         self.n_actions_traverser_samples = n_actions_traverser_samples
+        self.avrg_training_freq = avrg_training_freq
 
         # SINGLE
         self.export_each_net = export_each_net
